@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UR CampusBot — Smart Campus Helpdesk</title>
+  <meta name="description" content="UR CampusBot — instant answers for students: admissions, fees, programs, schedules, and more." />
+ <link rel="icon" type="image/png" href="favicon.jpg", xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230F6B6A'/><text x='50' y='58' font-size='48' text-anchor='middle' font-family='Inter, sans-serif' fill='white'></text>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class', // Dark Mode enabled
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#0F6B6A', // Deep Teal
+            'accent': '#00C2D1', // Bright Cyan
+            'darkbg': '#1A1A2E', // Very Dark Blue/Purple
+            'cardbg': '#242444', // Darker Card Background
+            'textlight': '#E0E0E0', // Light Gray
+            'textmuted': '#A0A0A0', // Muted Gray
+            'midnight': '#0B2545' // Footer color (retained for contrast)
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;} 
+    .container{max-width:1100px}
+    /* Set details summary marker color for dark theme */
+    details > summary {
+      color: var(--color-primary); /* Not directly supported by CDN, but using classes below */
+    }
+  </style>
+</head>
+<body class="bg-darkbg text-textlight">
+  <header class="bg-cardbg shadow-lg border-b border-primary/30 sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center bg-primary text-white font-bold">UR</div>
+        <div>
+          <div class="text-lg font-semibold text-textlight">UR CampusBot</div>
+          <div class="text-xs text-textmuted">Smart campus helpdesk</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="programs.html" class="hover:text-primary transition">Programs</a>
+        <a href="fees.html" class="hover:text-primary transition">Fees</a>
+        <a href="#faculty" class="hover:text-primary transition">Faculty</a>
+        <a href="#faq" class="hover:text-primary transition">FAQ</a>
+        <a href="#contact" class="px-4 py-2 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white transition">Ask a Question</a>
+      </nav>
+      <div class="md:hidden">
+        <button id="navToggle" class="p-2 rounded-md border border-textmuted text-textlight">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 5h14v2H3V5zm0 4h14v2H3V9zm0 4h14v2H3v-2z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileNav" class="hidden md:hidden border-t border-primary/20 bg-cardbg">
+      <div class="px-6 py-4 flex flex-col gap-3">
+        <a href="#programs" class="block hover:text-primary">Programs</a>
+        <a href="#fees" class="block hover:text-primary">Fees</a>
+        <a href="#faculty" class="block hover:text-primary">Faculty</a>
+        <a href="#faq" class="block hover:text-primary">FAQ</a>
+        <a href="#contact" class="block hover:text-primary">Ask a Question</a>
+      </div>
+    </div>
+  </header>
+  <section id="hero" class="py-20 border-b border-primary/20">
+    <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-5xl font-extrabold text-textlight">50+ Universities — UR CampusBot</h1>
+        <p class="mt-4 text-lg text-textmuted">Instant answers for admissions, fees, programs, faculty contact, schedules, and more — available 24/7.</p>
+        <div class="mt-6 flex gap-4">
+          <a href="#contact" class="px-6 py-3 rounded-2xl bg-primary text-white font-semibold shadow hover:bg-accent transition">Ask a Question</a>
+          <a href="#programs" class="px-6 py-3 rounded-2xl border border-primary text-primary font-semibold hover:bg-primary/10 transition">Explore Programs</a>
+        </div>
+        <div class="mt-8 grid grid-cols-2 gap-4">
+          <div class="bg-cardbg p-4 rounded-lg shadow-xl border border-primary/20">
+            <div class="text-sm text-textmuted">Avg Response Time</div>
+            <div class="text-xl font-semibold text-accent">~ 2 min</div>
+          </div>
+          <div class="bg-cardbg p-4 rounded-lg shadow-xl border border-primary/20">
+            <div class="text-sm text-textmuted">Knowledge Sources</div>
+            <div class="text-xl font-semibold text-accent">PDFs & Database</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center justify-center">
+        <div class="w-full max-w-md bg-gradient-to-tr from-cardbg to-darkbg rounded-2xl p-6 shadow-2xl border border-primary/30">
+          <img src="mainphoto.jpg", xmlns='http://www.w3.org/2000/svg' width='720' height='480' viewBox='0 0 720 480'><rect width='100%' height='100%' fill='%23242444'/><g transform='translate(60,40)'><rect x='0' y='0' width='600' height='400' rx='20' fill='%231A1A2E' stroke='%23484868' />        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-12 bg-cardbg border-b border-primary/20">
+    <div class="container mx-auto px-6">
+      <h2 class="text-2xl font-bold text-textlight">What UR CampusBot can do</h2>
+      <p class="text-textmuted mt-2">A quick overview of available features.</p>
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 bg-darkbg rounded-lg shadow-lg border border-primary/20">
+          <h3 class="font-semibold text-primary">Admissions Help</h3>
+          <p class="mt-2 text-sm text-textmuted">Eligibility checks, required documents, deadlines, and how to apply.</p>
+        </div>
+        <div class="p-6 bg-darkbg rounded-lg shadow-lg border border-primary/20">
+          <h3 class="font-semibold text-primary">Fees & Scholarships</h3>
+          <p class="mt-2 text-sm text-textmuted">Semester fees, payment plans, and scholarship eligibility info.</p>
+        </div>
+        <div class="p-6 bg-darkbg rounded-lg shadow-lg border border-primary/20">
+          <h3 class="font-semibold text-primary">Faculty & Timetable</h3>
+          <p class="mt-2 text-sm text-textmuted">Find faculty contact details, office hours, and class schedules.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+<section class="text-gray-300 bg-darkbg body-font">
+  <div class="container px-5 py-24 mx-auto">
+    
+    <div class="text-center mb-16">
+      <h1 class="sm:text-3xl text-2xl font-bold title-font text-white mb-4">
+        🇵🇰 Top Universities by Region
+      </h1>
+      <p class="text-base leading-relaxed xl:w-2/4 lg:w-3/4 mx-auto text-gray-400">
+        Highly-regarded public and private institutions across Pakistan, featured in your preferred **UR CampusBot** style.
+      </p>
+    </div>
+    
+    <div class="flex flex-wrap -m-4">
+      
+      <div class="p-4 lg:w-1/4 sm:w-1/2 w-full">
+        <div class="h-full bg-[#141418] p-6 rounded-lg border border-gray-800 shadow-xl bg-cardbg">
+          <h2 class="font-bold title-font tracking-widest text-white mb-4 text-xl text-center">
+               SINDH
+          </h2>
+          <nav class="flex flex-col items-start space-y-3 ">
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                I
+              </span><p class="text-gray-300">IBA Karachi</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                N
+             </span><p class="text-gray-300">NED University</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                K
+              </span><p class="text-gray-300">Karachi University</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                M
+              </span><p class="text-gray-300">MAJU</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                F
+              </span><p class="text-gray-300">FAST-NUCES</p>
+            </a>
+          </nav>
+        </div>
+      </div>
+      
+      <div class="p-4 lg:w-1/4 sm:w-1/2 w-full">
+        <div class="h-full bg-[#141418] p-6 rounded-lg border border-gray-800 shadow-xl bg-cardbg">
+          <h2 class="font-bold title-font tracking-widest text-white mb-4 text-xl text-center">
+               PUNJAB
+          </h2>
+          <nav class="flex flex-col items-start space-y-3">
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                L
+              </span><p class="text-gray-300">LUMS</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                U
+              </span><p class="text-gray-300">UET Lahore</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                P
+              </span><p class="text-gray-300">Punjab University</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                G
+              </span><p class="text-gray-300">GCU Lahore</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                N
+              </span><p class="text-gray-300">NUST</p>
+            </a>
+          </nav>
+        </div>
+      </div>
+      
+      <div class="p-4 lg:w-1/4 sm:w-1/2 w-full">
+        <div class="h-full bg-[#141418] p-6 rounded-lg border border-gray-800 shadow-xl bg-cardbg">
+          <h2 class="font-bold title-font tracking-widest text-white mb-4 text-xl text-center">
+              BALOCHISTAN
+          </h2>
+          <nav class="flex flex-col items-start space-y-3">
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                B
+              </span><p class="text-gray-300">U of Balochistan</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                T
+              </span><p class="text-gray-300">Balochistan UET</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                L
+              </span><p class="text-gray-300">Lasbela UAMS</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                A
+              </span><p class="text-gray-300">Balochistan Agri. College</p>
+            </a>
+            <a class="text-gray-800 pointer-events-none text-base">
+              <span class="bg-transparent w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold"></span>
+            </a>
+          </nav>
+        </div>
+      </div>
+      
+      <div class="p-4 lg:w-1/4 sm:w-1/2 w-full ">
+        <div class="h-full bg-[#141418] p-6 rounded-lg border border-gray-800 shadow-xl bg-cardbg">
+          <h2 class="font-bold title-font tracking-wides text-white mb-4 text-xl text-center">
+               KPK
+          </h2>
+          <nav class="flex flex-col items-start space-y-3">
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                P
+              </span><p class="text-gray-300">UO Peshawar</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                U
+              </span><p class="text-gray-300">(UET) Peshawar</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                A
+              </span><p class="text-gray-300">AWKUM</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                F
+              </span><p class="text-gray-300">FAST-NUCES</p>
+            </a>
+            <a class="text-white hover:text-[#0F6B6A] transition duration-200 cursor-pointer text-base flex items-center">
+              <span class="bg-[#0F6B6A] text-white w-5 h-5 mr-2 rounded-full inline-flex items-center justify-center text-xs font-semibold">
+                G
+              </span><p class="text-gray-300">GIKI</p>
+            </a>
+            </a>
+          </nav>
+        </div>
+      </div>
+      
+    </div>
+    <button class="flex mx-auto mt-16 text-white bg-[#0F6B6A] border-0 py-3 px-10 focus:outline-none hover:bg-teal-700 rounded-lg text-lg transition duration-200 shadow-md" ><a href="programs.html">
+        Find Your Perfect Program
+    </a></button>
+  </div>
+</section>
+
+
+
+
+
+  
+  
+  <section id="programs" class="py-12 border-b border-primary/20">
+    <div class="container mx-auto px-6">
+      <h2 class="text-2xl font-bold text-textlight">Programs & Departments</h2>
+      <p class="text-textmuted mt-2">Explore our most popular programs.</p>
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-cardbg rounded-lg p-6 shadow-lg border border-primary/20">
+          <h3 class="font-semibold text-textlight">BS Computer Science</h3>
+          <p class="mt-2 text-sm text-textmuted">4-year undergraduate program. Core and elective tracks available.</p>
+          <div class="mt-4 text-sm text-textmuted"><span class="font-semibold text-primary">Duration:</span> 4 years</div>
+        </div>
+        <div class="bg-cardbg rounded-lg p-6 shadow-lg border border-primary/20">
+          <h3 class="font-semibold text-textlight">BS Software Engineering</h3>
+          <p class="mt-2 text-sm text-textmuted">Industry-focused engineering curriculum with project-based learning.</p>
+          <div class="mt-4 text-sm text-textmuted"><span class="font-semibold text-primary">Duration:</span> 4 years</div>
+        </div>
+        <div class="bg-cardbg rounded-lg p-6 shadow-lg border border-primary/20">
+          <h3 class="font-semibold text-textlight">MBA</h3>
+          <p class="mt-2 text-sm text-textmuted">Postgraduate program for business and management studies.</p>
+          <div class="mt-4 text-sm text-textmuted"><span class="font-semibold text-primary">Duration:</span> 2 years</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="fees" class="py-12 bg-cardbg border-b border-primary/20">
+    <div class="container mx-auto px-6">
+      <h2 class="text-2xl font-bold text-textlight">Sample Fee Structure</h2>
+      <!-- <p class="text-textmuted mt-2">A sample table — replace with your actual fees or upload PDFs to the knowledge base.</p> -->
+      <div class="mt-6 overflow-x-auto rounded-lg border border-primary/30 shadow-xl">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-primary/20 text-primary">
+              <th class="px-4 py-3">Program</th>
+              <th class="px-4 py-3">Semester Fee</th>
+              <th class="px-4 py-3">Admission Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-primary/20 text-textlight">
+              <td class="px-4 py-3">BS Computer Science</td>
+              <td class="px-4 py-3">165,000</td>
+              <td class="px-4 py-3">15,000</td>
+            </tr>
+            <tr class="border-t border-primary/20 bg-darkbg/50 text-textlight">
+              <td class="px-4 py-3">BS Software Engineering</td>
+              <td class="px-4 py-3">170,000</td>
+              <td class="px-4 py-3">15,000</td>
+            </tr>
+            <tr class="border-t border-primary/20 text-textlight">
+              <td class="px-4 py-3">MBA</td>
+              <td class="px-4 py-3">200,000</td>
+              <td class="px-4 py-3">20,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section id="faculty" class="py-12 border-b border-primary/20">
+    <div class="container mx-auto px-6">
+      <h2 class="text-2xl font-bold text-textlight">Featured Faculty</h2>
+      <p class="text-textmuted mt-2">Contact details and office hours.</p>
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-cardbg rounded-lg p-6 shadow-lg border border-primary/20">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-semibold">UR</div>
+            <div>
+              <div class="font-semibold text-textlight">Mr. Ubaid Raza</div>
+              <div class="text-sm text-textmuted">CO-Founder of UR CampusBot</div>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-textmuted">Office: Block A, Room 210<br>Email: <span class="text-accent">ubaidrazaattari249@gmail.com</span><br>Office hours: mon - fri 8am–4pm</div>
+        </div>
+        <div class="bg-cardbg rounded-lg p-6 shadow-lg border border-primary/20">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-semibold">RM</div>
+            <div>
+              <div class="font-semibold text-textlight">Mr. Rizwan Malik</div>
+              <div class="text-sm text-textmuted">Lecturer — Software Engineering</div>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-textmuted">Office: Block B, Room 112<br>Email: <span class="text-accent">rizwanmalik@example.edu</span><br>Office hours: Wed 10–12pm</div>
+        </div>
+        <div class="bg-cardbg rounded-lg p-6 shadow-lg border border-primary/20">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-semibold">HK</div>
+            <div>
+              <div class="font-semibold text-textlight">Dr. Hammad Khan</div>
+              <div class="text-sm text-textmuted">Professor — Management</div>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-textmuted">Office: Admin Block, Room 5<br>Email: <span class="text-accent">hammadkhan@example.edu</span><br>Office hours: Thu 3–5pm</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="py-12 bg-cardbg border-b border-primary/20">
+    <div class="container mx-auto px-6">
+      <h2 class="text-2xl font-bold text-textlight">Frequently Asked Questions</h2>
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <details class="p-4 bg-darkbg rounded-lg border border-primary/20">
+          <summary class="font-semibold text-primary cursor-pointer select-none">How do I apply?</summary>
+          <div class="mt-2 pt-2 border-t border-primary/20 text-sm text-textmuted">Visit the admissions page and follow the online application form. Upload required documents in PDF format.</div>
+        </details>
+        <details class="p-4 bg-darkbg rounded-lg border border-primary/20">
+          <summary class="font-semibold text-primary cursor-pointer select-none">What documents are required?</summary>
+          <div class="mt-2 pt-2 border-t border-primary/20 text-sm text-textmuted">CNIC/B-Form, transcripts, passport-sized photos, and paid challan (if applicable).</div>
+        </details>
+        <details class="p-4 bg-darkbg rounded-lg border border-primary/20">
+          <summary class="font-semibold text-primary cursor-pointer select-none">How can I check scholarship eligibility?</summary>
+          <div class="mt-2 pt-2 border-t border-primary/20 text-sm text-textmuted">Ask UR CampusBot via chat: "Scholarship eligibility" and provide your CGPA and family income details.</div>
+        </details>
+        <details class="p-4 bg-darkbg rounded-lg border border-primary/20">
+          <summary class="font-semibold text-primary cursor-pointer select-none">Who do I contact for fee issues?</summary>
+          <div class="mt-2 pt-2 border-t border-primary/20 text-sm text-textmuted">Contact the accounts office at <span class="text-accent">accounts@example.edu</span> or use the Helpdesk chat to open a ticket.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="py-12 border-b border-primary/20">
+    <div class="container mx-auto px-6">
+      <h2 class="text-2xl font-bold text-textlight">Contact / Ask a Question</h2>
+      <p class="text-textmuted mt-2">Have a question? Just fill out the form and we’ll get back to you shortly.</p>
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <form action="https://formsubmit.co/ubaidrazaattari249@gmail.com" method="POST" class="space-y-4 bg-cardbg p-6 rounded-lg shadow-xl border border-primary/20" target="_blank">
+          <input type="hidden" name="_subject" value="UR CampusBot — Contact Form">
+          <input type="text" name="name" placeholder="Your name" class="w-full border border-primary/50 bg-darkbg px-4 py-2 rounded text-textlight placeholder-textmuted focus:ring-accent focus:border-accent" required>
+          <input type="email" name="email" placeholder="Your email" class="w-full border border-primary/50 bg-darkbg px-4 py-2 rounded text-textlight placeholder-textmuted focus:ring-accent focus:border-accent" required>
+          <input type="text" name="topic" placeholder="Topic (e.g., Admissions)" class="w-full border border-primary/50 bg-darkbg px-4 py-2 rounded text-textlight placeholder-textmuted focus:ring-accent focus:border-accent">
+          <textarea name="message" rows="5" placeholder="Your message" class="w-full border border-primary/50 bg-darkbg px-4 py-2 rounded text-textlight placeholder-textmuted focus:ring-accent focus:border-accent" required></textarea>
+          <button type="submit" class="px-6 py-3 rounded-2xl bg-primary text-white font-semibold hover:bg-accent transition shadow-md">Send Message</button>
+        </form>
+        <div class="bg-cardbg p-6 rounded-lg shadow-xl border border-primary/20">
+          <h3 class="font-semibold text-primary">Support Team</h3>
+          <p class="mt-2 text-sm text-textmuted">Email: <span class="text-accent">ubaidrazaattari249@gmail.com</span><br>Phone: +92 3156903913</p>
+          <div class="mt-6">
+            <h4 class="font-medium text-textlight">Office Address</h4>
+            <p class="text-sm text-textmuted mt-2">Saddar, Karachi, Pakistan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="bg-midnight text-white py-8 border-t border-primary/50">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="font-semibold text-primary">UR CampusBot</div>
+        <div class="text-sm text-textlight">© <span id="year"></span> UR CampusBot — All rights reserved.</div>
+      </div>
+      <div class="text-sm text-textmuted">Made with <span class="text-red-500">❤</span> by Ubaid Raza</div>
+    </div>
+  </footer>
+  <script>
+    // Replace YOUR_KOMMUNICATE_APP_ID with your actual Kommunicate App ID
+    window.kommunicateSettings = { "appId": "245d043852669381360e8b94968e161f3", "popupWidget": true, "automaticChatOpenOnNavigation": false };
+    (function(d, m){
+      var s = document.createElement("script"); s.type = "text/javascript"; s.async = true;
+      s.src = "https://widget.kommunicate.io/v2/kommunicate.app";
+      var h = document.getElementsByTagName("head")[0]; h.appendChild(s);
+      window.kommunicate = m; m._globals = window.kommunicateSettings;
+    })(document, window.kommunicate || {});
+  </script>
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    navToggle && navToggle.addEventListener('click', ()=> mobileNav.classList.toggle('hidden'));
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      })
+    });
+    // Example: Open Kommunicate chat programmatically (call when user clicks Ask a Question)
+    function openChat(){
+      if(window.kommunicate && window.kommunicate.launch){
+        window.kommunicate.launch();
+      } else {
+        console.log('Kommunicate not loaded yet');
+      }
+    }
+    // Hook the Ask a Question button
+    document.querySelectorAll('a[href="#contact"]').forEach(el=>{
+      el.addEventListener('click', ()=> setTimeout(()=>{ openChat(); }, 900));
+    });
+  </script>
+  </body>
+</html>
